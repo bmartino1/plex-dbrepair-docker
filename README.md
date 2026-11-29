@@ -166,3 +166,14 @@ If the output contains `noexec`, programs cannot execute directly from that file
 Plex DBRepair logs failures and exits if it cannot install or execute the repair utility. Database maintenance will not begin if executable staging fails.
 
 After correcting the Plex container configuration, run Plex DBRepair again.
+
+
+## Automated GHCR staging builds
+
+The AMD64 wrapper environment is rebuilt on the 28th of March, June, September and December at 09:47 UTC, on main pushes and manual requests. Both `latest` and `dev` point to the same validated image. The official DBRepair executable is still downloaded only at runtime; it is never bundled or redistributed. CI checks wrapper syntax, installed tools, and refusal to run without a Docker socket. It never mounts a Docker socket or touches Plex data. CVE and SBOM reports are advisory. Scheduled and manual runs publish dated snapshots and evidence releases; Actions evidence expires after 90 days and eligible automated history is pruned after 365 days on scheduled runs. Unknown/untagged versions and active manifests are protected. GitHub may disable scheduled workflows after 60 days of repository inactivity; check Actions before each quarterly run or manually run the workflow. Docker Hub remains manually managed.
+
+```bash
+docker pull ghcr.io/bmartino1/plex-dbrepair-docker:latest
+```
+
+After initial publication, set package visibility to Public if desired. Use the same runtime parameters documented above; review and test on a disposable Plex library before promoting to bmmbmm01/plex-dbrepair:latest.

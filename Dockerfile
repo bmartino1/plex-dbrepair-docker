@@ -18,7 +18,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     DBREPAIR_TIMEOUT=7200 \
     STOP_TIMEOUT=90 \
     LOG_DIR=/logs
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
        bash ca-certificates curl unzip coreutils findutils grep jq procps tar gzip \
        docker.io tini && rm -rf /var/lib/apt/lists/*
 # DBRepair is intentionally NOT downloaded or distributed in this image.
